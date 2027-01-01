@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ButterCraft — Fabric 26.4.1 Server</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #141824 0%, #1e2436 100%);
+      color: #f3f4f6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    .container { max-width: 760px; width: 100%; }
+    header { text-align: center; margin-bottom: 32px; }
+    h1 { font-size: 2.8rem; color: #facc15; letter-spacing: 1px; margin-bottom: 8px; }
+    .subtitle { color: #9ca3af; font-size: 1.1rem; }
+    .card {
+      background: rgba(31, 41, 55, 0.85);
+      border: 1px solid #374151;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+    .ip-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: #111827;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1px solid #4b5563;
+      margin-top: 12px;
+    }
+    .ip-text { font-family: monospace; font-size: 1.25rem; color: #fde047; font-weight: bold; }
+    .btn {
+      background: #eab308;
+      color: #111827;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #facc15; }
+    .btn-green { background: #22c55e; color: #052e16; width: 100%; text-align: center; font-size: 1.15rem; margin-top: 12px; }
+    .btn-green:hover { background: #4ade80; }
+    h2 { color: #fde047; margin-bottom: 12px; font-size: 1.35rem; }
+    ol, ul { padding-left: 22px; line-height: 1.75; color: #d1d5db; }
+    code { background: #111827; padding: 2px 7px; border-radius: 5px; color: #fde047; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-weight: bold; font-size: 0.85rem; }
+    .owner { background: #7f1d1d; color: #fca5a5; }
+    .admin { background: #991b1b; color: #fecaca; }
+    .mod { background: #14532d; color: #86efac; }
+    .semimod { background: #166534; color: #bbf7d0; }
+    footer { text-align: center; color: #6b7280; font-size: 0.9rem; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🧈 ButterCraft</h1>
+      <p class="subtitle">Minecraft Java • Fabric 26.4.1 • Survival, Dungeons, Bosses & Voice Chat</p>
+    </header>
+
+    <div class="card">
+      <h2>🌐 Server Address</h2>
+      <p>Copy the address below and paste it into <strong>Multiplayer &rarr; Add Server</strong> in Minecraft:</p>
+      <div class="ip-box">
+        <span class="ip-text" id="server-ip">buttercraft.duckdns.org</span>
+        <button class="btn" onclick="copyIP()">Copy IP</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📦 Download the Modpack</h2>
+      <p>Required mods for <strong>Fabric 26.4.1</strong> (includes Waystones, SecurityCraft, Simple Voice Chat, Biome Bosses, Sodium & Dynamic Lights):</p>
+      <a href="buttercraft-modpack.zip" download class="btn btn-green">⬇ Download ButterCraft Modpack (.zip)</a>
+    </div>
+
+    <div class="card">
+      <h2>🚀 How to Join</h2>
+      <ol>
+        <li>Open your launcher (TLauncher / Prism / Modrinth) and select <strong>Fabric 26.4.1</strong>.</li>
+        <li>Launch the game once so it creates your folders, then close it.</li>
+        <li>Press <code>Win + R</code>, type <code>%appdata%\.minecraft\mods</code>, and extract all <code>.jar</code> files from <code>buttercraft-modpack.zip</code> directly inside.</li>
+        <li>Join <code>buttercraft.duckdns.org</code> and immediately type <code>/register &lt;password&gt; &lt;password&gt;</code> in chat.</li>
+        <li>On future logins, type <code>/login &lt;password&gt;</code>.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>📜 Server Rules & Commands</h2>
+      <ul>
+        <li>No griefing spawn or stealing from player shops.</li>
+        <li>Useful commands: <code>/tpa &lt;player&gt;</code>, <code>/sethome</code>, <code>/home</code>, <code>/back</code>.</li>
+        <li>Press <code>V</code> in-game to configure <strong>Simple Voice Chat</strong>.</li>
+        <li>Staff Ranks: <span class="badge owner">[Owner]</span> <span class="badge admin">[Admin]</span> <span class="badge mod">[Mod]</span> <span class="badge semimod">[Semi-Mod]</span></li>
+      </ul>
+    </div>
+
+    <footer>ButterCraft Server • Hosted on Fabric 26.4.1</footer>
+  </div>
+
+  <script>
+    function copyIP() {
+      const ip = document.getElementById("server-ip").innerText;
+      navigator.clipboard.writeText(ip);
+      const btn = document.querySelector(".btn");
+      btn.innerText = "Copied!";
+      setTimeout(() => btn.innerText = "Copy IP", 2000);
+    }
+  </script>
+</body>
+</html>
